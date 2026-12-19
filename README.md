@@ -36,6 +36,10 @@ of that:
 - A custom manager bumps the anolishq release tag in schema URLs of the form
   `raw.githubusercontent.com/anolishq/<repo>/v<version>/` in any
   `doc-schemas.json`.
+- Another bumps the `anolis-protocol` conformance harness wheel that a workflow
+  or `justfile` installs by release URL. It opens a PR for review and never
+  automerges. A wheel pinned in `pyproject.toml` is not covered, because the
+  `uv.lock` beside it has to move too.
 - `requirements.txt` and `requirements-lock.txt` are ignored.
 
 ## CI

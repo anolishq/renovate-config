@@ -22,6 +22,20 @@
       ],
       "datasourceTemplate": "github-releases",
       "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
+      "description": "Bump the anolis-protocol conformance harness wheel that a workflow or justfile installs by release URL. The URL names the version twice, so both are replaced. pyproject.toml is left out: this manager cannot update the uv.lock beside it.",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/[^/]+\\.ya?ml$/",
+        "/^justfile$/"
+      ],
+      "matchStrings": [
+        "https://github\\.com/(?<depName>anolishq/anolis-protocol)/releases/download/v(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)/anolis_protocol-[0-9]+\\.[0-9]+\\.[0-9]+-py3-none-any\\.whl"
+      ],
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$",
+      "autoReplaceStringTemplate": "https://github.com/{{{depName}}}/releases/download/v{{{newValue}}}/anolis_protocol-{{{newValue}}}-py3-none-any.whl"
     }
   ],
   "ignorePaths": [
